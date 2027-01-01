@@ -322,12 +322,21 @@
   }
 
   const GIFT_SCENES = {
+    always: {
+      img: 'assets/gift-promise.jpg',
+      alt: 'Two best friends making a pinky promise above a glowing golden lantern with a pink ribbon',
+      eyebrow: 'Gift Pass 01 \u00B7 Pinky Promise',
+      title: 'Anytime \u201CI Am Here\u201D Call',
+      caption: '\u201CNo matter how quiet the evening feels, text Bestu \uD83C\uDF80 \u2014 Anuj is always right here with you, Divu.\u201D',
+      nextId: 'silk',
+      nextLabel: 'See Dairy Milk Silk \u2192',
+    },
     silk: {
       img: 'assets/gift-silk.jpg?v=2',
       alt: 'Soft anime best friends under twilight fairy lights with him handing a Dairy Milk Silk bar to Divu',
       eyebrow: 'Gift Pass 02 \u00B7 Dairy Milk Silk',
       title: 'A Silk Just for My Divu',
-      caption: '\u201CHere you go, my bestie Divu \u2014 smooth Dairy Milk Silk straight from Lucknow, just to make you smile extra wide!\u201D',
+      caption: '\u201CHere you go, my bestie Divu \u2014 smooth Dairy Milk Silk straight from your Bestu \uD83C\uDF80 Anuj!\u201D',
       nextId: 'butterscotch',
       nextLabel: 'See Butterscotch Ice Cream \u2192',
     },
@@ -335,8 +344,17 @@
       img: 'assets/gift-icecream.jpg?v=2',
       alt: 'Soft anime best friends under twilight fairy lights with him handing golden butterscotch ice cream to Divu',
       eyebrow: 'Gift Pass 03 \u00B7 Butterscotch Ice Cream',
-      title: 'Butterscotch Scoops for My Khushi',
+      title: 'Butterscotch Scoops for My Bestie',
       caption: '\u201CTwo creamy golden scoops of butterscotch ice cream \u2014 calm evening, fairy lights, zero loneliness, pure smiles!\u201D',
+      nextId: 'peace',
+      nextLabel: 'See Peaceful Sky \u2192',
+    },
+    peace: {
+      img: 'assets/bestu-stars.jpg',
+      alt: 'Two best friends sitting peacefully side by side under starry sky and floating lanterns',
+      eyebrow: 'Gift Pass 04 \u00B7 Calm Peace',
+      title: 'A Peaceful Corner, Always',
+      caption: '\u201CZero noise, zero drama, zero pressure \u2014 just calm skies and loyal friendship whenever your heart needs rest.\u201D',
       nextId: 'krishna',
       nextLabel: 'See Kanha Ji Blessing \u2192',
     },
@@ -345,9 +363,18 @@
       alt: 'Sacred golden bamboo flute bansuri beside a peacock feather mor pankh',
       eyebrow: 'Gift Pass 05 \u00B7 Radhe Radhe',
       title: 'Peace & Kanha Ji\u2019s Grace',
-      caption: '\u201CMay Lord Krishna always fill your heart with quiet peace and remind you that you are never truly alone, Divu.\u201D',
+      caption: '\u201CMay Lord Krishna always fill your heart with quiet peace and guard your gentle smile, Divu.\u201D',
+      nextId: 'neveralone',
+      nextLabel: 'See Forever Promise \u2192',
+    },
+    neveralone: {
+      img: 'assets/gift-promise.jpg',
+      alt: 'Two best friends making a pinky promise above a glowing golden lantern with a pink ribbon',
+      eyebrow: 'Gift Pass 06 \u00B7 Secret Keepsake',
+      title: 'You Are Never Alone',
+      caption: '\u201CPinky promise from Anuj (your Bestu \uD83C\uDF80): whenever life tells you nobody cares, open this card and know I always do.\u201D',
       nextId: 'silk',
-      nextLabel: 'See Dairy Milk Silk \u2192',
+      nextLabel: 'Replay From Silk \u2192',
     },
   };
 
@@ -360,6 +387,7 @@
   const giftCloseBtn = document.getElementById('gift-scene-close');
   const giftAcceptBtn = document.getElementById('gift-accept-btn');
   const giftSwitchBtn = document.getElementById('gift-switch-btn');
+  const resealGiftsBtn = document.getElementById('reseal-gifts-btn');
   let activeGiftId = 'silk';
   let giftRevealTimer = null;
 
@@ -398,7 +426,7 @@
   if (giftAcceptBtn) {
     giftAcceptBtn.addEventListener('click', (e) => {
       spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 28);
-      showToast('Sending the biggest bestie smile from Lucknow to Gujarat!');
+      showToast('Sending the biggest smile from your Bestu \uD83C\uDF80 Anuj!');
       closeGiftScene();
     });
   }
@@ -410,12 +438,12 @@
   }
 
   function renderCouponOpenHTML(c) {
-    const hasScene = Boolean(GIFT_SCENES[c.id]);
-    const tag = hasScene ? '<span class="coupon-replay-tag">Tap to Open Gift Scene \u2728</span>' : '';
-    return `<span class="coupon-label">${c.label} &middot; Unlocked</span><h3 class="coupon-title">${c.title}</h3><p class="coupon-desc">${c.desc}</p>${tag}`;
+    return `<span class="coupon-label">${c.label} &middot; Unlocked</span><h3 class="coupon-title">${c.title}</h3><p class="coupon-desc">${c.desc}</p><span class="coupon-replay-tag">Tap to Open Gift Scene \u2728</span>`;
   }
 
-  if (couponsGrid) {
+  function renderCouponsGrid() {
+    if (!couponsGrid) return;
+    couponsGrid.innerHTML = '';
     COUPONS.forEach((c) => {
       const alreadyOpen = openedCoupons.includes(c.id);
       const card = document.createElement('button');
@@ -423,7 +451,7 @@
       card.className = `coupon-card${alreadyOpen ? ' is-opened' : ''}`;
       card.innerHTML = alreadyOpen
         ? renderCouponOpenHTML(c)
-        : `<span class="coupon-seal">${c.num}</span><span class="coupon-label">${c.label}</span><h3 class="coupon-title">Sealed Pass</h3><span class="coupon-hint">Tap to unlock</span>`;
+        : `<span class="coupon-seal">${c.num}</span><span class="coupon-label">${c.label}</span><h3 class="coupon-title">Sealed Gift</h3><span class="coupon-hint">Tap to open</span>`;
       card.addEventListener('click', (e) => {
         if (!openedCoupons.includes(c.id)) {
           openedCoupons.push(c.id);
@@ -432,22 +460,24 @@
           card.innerHTML = renderCouponOpenHTML(c);
           spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 16);
           updateCouponProgress();
-          if (GIFT_SCENES[c.id]) {
-            openGiftScene(c.id);
-          } else if (openedCoupons.length === COUPONS.length) {
-            showToast('All 6 bestie passes unlocked—always here for you, Divu!');
-            spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.4, 34);
-          }
-        } else if (GIFT_SCENES[c.id]) {
-          openGiftScene(c.id);
-        } else {
-          spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 8);
         }
+        openGiftScene(c.id);
       });
       couponsGrid.appendChild(card);
     });
     updateCouponProgress();
   }
+
+  if (resealGiftsBtn) {
+    resealGiftsBtn.addEventListener('click', () => {
+      openedCoupons = [];
+      saveKey(STORAGE_KEYS.coupons, openedCoupons);
+      renderCouponsGrid();
+      showToast('All 6 gifts wrapped again — tap any gift to unwrap!');
+    });
+  }
+
+  renderCouponsGrid();
 
   // Note deck
   const deckNumber = document.getElementById('deck-number');
@@ -748,29 +778,29 @@
 
   function resizeFireworks() {
     if (!fwCanvas) return;
-    const parent = fwCanvas.parentElement;
-    fwCanvas.width = parent.clientWidth || window.innerWidth;
-    fwCanvas.height = Math.max(parent.scrollHeight, window.innerHeight);
+    fwCanvas.width = window.innerWidth;
+    fwCanvas.height = window.innerHeight;
   }
+  resizeFireworks();
   window.addEventListener('resize', () => { if (currentPage === 'finale') resizeFireworks(); });
 
   function launchFirework(x, y) {
     if (!fwCanvas) return;
-    const palette = ['#ffe7a8', '#f5cb6e', '#ffeed4', '#9ed9d6', '#f2aa7a'];
-    const count = 42;
-    const starMode = Math.random() > 0.45;
+    const palette = ['#fff0be', '#f7cf68', '#ffeed4', '#9ed9d6', '#ffb480'];
+    const count = 56;
+    const starMode = Math.random() > 0.35;
     for (let i = 0; i < count; i++) {
-      const a = (Math.PI * 2 * i) / count;
+      const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.08;
       const spd = starMode
-        ? (i % 2 === 0 ? 3.5 : 1.7) + Math.random() * 0.6
-        : 1.4 + Math.random() * 3.4;
+        ? (i % 2 === 0 ? 4.8 : 2.3) + Math.random() * 0.9
+        : 1.8 + Math.random() * 4.4;
       sparks.push({
         x, y,
         vx: Math.cos(a) * spd,
         vy: Math.sin(a) * spd,
         alpha: 1,
-        decay: 0.011 + Math.random() * 0.01,
-        size: 1.7 + Math.random() * 2.2,
+        decay: 0.009 + Math.random() * 0.008,
+        size: 2.2 + Math.random() * 2.8,
         color: palette[i % palette.length],
       });
     }
@@ -779,22 +809,24 @@
   function releaseSkyLantern() {
     if (!fwCanvas) return;
     lanterns.push({
-      x: 60 + Math.random() * Math.max(200, fwCanvas.width - 120),
-      y: fwCanvas.height - 60,
-      vy: 0.65 + Math.random() * 0.55,
+      x: 40 + Math.random() * Math.max(200, window.innerWidth - 80),
+      y: window.innerHeight + 20,
+      vy: 1.05 + Math.random() * 0.75,
       sway: Math.random() * Math.PI * 2,
-      scale: 0.8 + Math.random() * 0.5,
+      scale: 0.9 + Math.random() * 0.55,
     });
   }
 
   function launchCelebrationSalvo() {
     if (!fwCanvas) return;
     resizeFireworks();
-    const w = fwCanvas.width;
-    const h = Math.min(fwCanvas.height, window.innerHeight);
-    launchFirework(w * 0.25, h * 0.26);
-    setTimeout(() => launchFirework(w * 0.75, h * 0.24), 260);
-    setTimeout(() => launchFirework(w * 0.50, h * 0.19), 520);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    launchFirework(w * 0.22, h * 0.32);
+    setTimeout(() => launchFirework(w * 0.78, h * 0.28), 180);
+    setTimeout(() => launchFirework(w * 0.50, h * 0.22), 380);
+    setTimeout(() => launchFirework(w * 0.34, h * 0.44), 600);
+    setTimeout(() => launchFirework(w * 0.68, h * 0.40), 780);
   }
 
   if (launchBurstBtn) {
@@ -803,60 +835,72 @@
       launchCelebrationSalvo();
       releaseSkyLantern();
       releaseSkyLantern();
+      releaseSkyLantern();
+      releaseSkyLantern();
+      spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 26);
+      showToast('Golden celebration launched for my Divu! Happy New Year 2027 ✨');
     });
   }
 
   setInterval(() => {
     if (currentPage === 'finale' && fwCanvas) {
-      const x = 60 + Math.random() * Math.max(200, fwCanvas.width - 120);
-      const y = 90 + Math.random() * Math.min(340, window.innerHeight * 0.42);
+      const x = 60 + Math.random() * Math.max(200, window.innerWidth - 120);
+      const y = 90 + Math.random() * Math.max(180, window.innerHeight * 0.52);
       launchFirework(x, y);
     }
   }, 2400);
 
   function tickFireworks() {
-    if (fctx && fwCanvas && currentPage === 'finale') {
-      fctx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+    if (fctx && fwCanvas) {
+      if (currentPage === 'finale') {
+        fctx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
 
-      for (let i = lanterns.length - 1; i >= 0; i--) {
-        const l = lanterns[i];
-        l.sway += 0.02;
-        l.y -= l.vy;
-        l.x += Math.sin(l.sway) * 0.4;
-        if (l.y < -40) { lanterns.splice(i, 1); continue; }
-        fctx.save();
-        fctx.translate(l.x, l.y);
-        fctx.scale(l.scale, l.scale);
-        const grad = fctx.createRadialGradient(0, 0, 2, 0, 0, 24);
-        grad.addColorStop(0, 'rgba(255, 232, 168, 0.94)');
-        grad.addColorStop(0.5, 'rgba(242, 180, 94, 0.46)');
-        grad.addColorStop(1, 'rgba(242, 180, 94, 0)');
-        fctx.fillStyle = grad;
-        fctx.beginPath();
-        fctx.arc(0, 0, 24, 0, Math.PI * 2);
-        fctx.fill();
-        fctx.fillStyle = 'rgba(255, 224, 152, 0.96)';
-        fctx.beginPath();
-        fctx.roundRect(-7, -10, 14, 18, 4);
-        fctx.fill();
-        fctx.restore();
-      }
+        for (let i = lanterns.length - 1; i >= 0; i--) {
+          const l = lanterns[i];
+          l.sway += 0.025;
+          l.y -= l.vy;
+          l.x += Math.sin(l.sway) * 0.5;
+          if (l.y < -50) { lanterns.splice(i, 1); continue; }
+          fctx.save();
+          fctx.translate(l.x, l.y);
+          fctx.scale(l.scale, l.scale);
+          const grad = fctx.createRadialGradient(0, 0, 2, 0, 0, 28);
+          grad.addColorStop(0, 'rgba(255, 236, 174, 0.96)');
+          grad.addColorStop(0.5, 'rgba(242, 180, 94, 0.52)');
+          grad.addColorStop(1, 'rgba(242, 180, 94, 0)');
+          fctx.fillStyle = grad;
+          fctx.beginPath();
+          fctx.arc(0, 0, 28, 0, Math.PI * 2);
+          fctx.fill();
+          fctx.fillStyle = 'rgba(255, 228, 160, 0.98)';
+          fctx.beginPath();
+          fctx.roundRect(-8, -11, 16, 20, 4);
+          fctx.fill();
+          fctx.restore();
+        }
 
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const s = sparks[i];
-        s.x += s.vx;
-        s.y += s.vy;
-        s.vx *= 0.985;
-        s.vy = s.vy * 0.985 + 0.026;
-        s.alpha -= s.decay;
-        if (s.alpha <= 0) { sparks.splice(i, 1); continue; }
-        fctx.save();
-        fctx.globalAlpha = Math.max(0, s.alpha);
-        fctx.fillStyle = s.color;
-        fctx.beginPath();
-        fctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
-        fctx.fill();
-        fctx.restore();
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vx *= 0.982;
+          s.vy = s.vy * 0.982 + 0.032;
+          s.alpha -= s.decay;
+          if (s.alpha <= 0) { sparks.splice(i, 1); continue; }
+          fctx.save();
+          fctx.globalAlpha = Math.max(0, s.alpha);
+          fctx.shadowColor = s.color;
+          fctx.shadowBlur = 10;
+          fctx.fillStyle = s.color;
+          fctx.beginPath();
+          fctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          fctx.fill();
+          fctx.restore();
+        }
+      } else if (sparks.length || lanterns.length) {
+        sparks = [];
+        lanterns = [];
+        fctx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
       }
     }
     requestAnimationFrame(tickFireworks);
