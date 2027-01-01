@@ -321,6 +321,100 @@
     if (vaultCompleteNote) vaultCompleteNote.classList.toggle('is-hidden', count < COUPONS.length);
   }
 
+  const GIFT_SCENES = {
+    silk: {
+      img: 'assets/gift-silk.jpg',
+      alt: 'Friendly best friends under fairy lights with him handing a Dairy Milk Silk bar to Divu',
+      eyebrow: 'Gift Pass 02 \u00B7 Dairy Milk Silk',
+      title: 'A Silk Just for My Divu',
+      caption: '\u201CHere you go, my bestie Divu \u2014 smooth Dairy Milk Silk straight from Lucknow, just to make you smile extra wide!\u201D',
+      nextId: 'butterscotch',
+      nextLabel: 'See Butterscotch Ice Cream \u2192',
+    },
+    butterscotch: {
+      img: 'assets/gift-icecream.jpg',
+      alt: 'Friendly best friends under fairy lights with him handing golden butterscotch ice cream to Divu',
+      eyebrow: 'Gift Pass 03 \u00B7 Butterscotch Ice Cream',
+      title: 'Butterscotch Scoops for My Khushi',
+      caption: '\u201CTwo creamy golden scoops of butterscotch ice cream \u2014 calm evening, fairy lights, zero loneliness, pure smiles!\u201D',
+      nextId: 'krishna',
+      nextLabel: 'See Kanha Ji Blessing \u2192',
+    },
+    krishna: {
+      img: 'assets/krishna.jpg',
+      alt: 'Sacred golden bamboo flute bansuri beside a peacock feather mor pankh',
+      eyebrow: 'Gift Pass 05 \u00B7 Radhe Radhe',
+      title: 'Peace & Kanha Ji\u2019s Grace',
+      caption: '\u201CMay Lord Krishna always fill your heart with quiet peace and remind you that you are never truly alone, Divu.\u201D',
+      nextId: 'silk',
+      nextLabel: 'See Dairy Milk Silk \u2192',
+    },
+  };
+
+  const giftModal = document.getElementById('gift-scene-modal');
+  const giftModalCard = giftModal ? giftModal.querySelector('.gift-modal-card') : null;
+  const giftSceneImg = document.getElementById('gift-scene-img');
+  const giftSceneEyebrow = document.getElementById('gift-scene-eyebrow');
+  const giftSceneTitle = document.getElementById('gift-scene-title');
+  const giftSceneCaption = document.getElementById('gift-scene-caption');
+  const giftCloseBtn = document.getElementById('gift-scene-close');
+  const giftAcceptBtn = document.getElementById('gift-accept-btn');
+  const giftSwitchBtn = document.getElementById('gift-switch-btn');
+  let activeGiftId = 'silk';
+  let giftRevealTimer = null;
+
+  function openGiftScene(sceneId) {
+    const scene = GIFT_SCENES[sceneId];
+    if (!scene || !giftModal || !giftModalCard) return;
+    activeGiftId = sceneId;
+    clearTimeout(giftRevealTimer);
+    giftModalCard.classList.remove('is-revealed', 'is-opening-lid');
+    if (giftSceneImg) { giftSceneImg.src = scene.img; giftSceneImg.alt = scene.alt; }
+    if (giftSceneEyebrow) giftSceneEyebrow.textContent = scene.eyebrow;
+    if (giftSceneTitle) giftSceneTitle.textContent = scene.title;
+    if (giftSceneCaption) giftSceneCaption.textContent = scene.caption;
+    if (giftSwitchBtn) giftSwitchBtn.textContent = scene.nextLabel;
+    giftModal.classList.remove('is-hidden');
+
+    giftRevealTimer = setTimeout(() => {
+      giftModalCard.classList.add('is-opening-lid');
+      setTimeout(() => {
+        giftModalCard.classList.add('is-revealed');
+        spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.42, 26);
+      }, 360);
+    }, 520);
+  }
+
+  function closeGiftScene() {
+    clearTimeout(giftRevealTimer);
+    if (giftModal) giftModal.classList.add('is-hidden');
+  }
+  if (giftCloseBtn) giftCloseBtn.addEventListener('click', closeGiftScene);
+  if (giftModal) {
+    giftModal.addEventListener('click', (e) => {
+      if (e.target === giftModal) closeGiftScene();
+    });
+  }
+  if (giftAcceptBtn) {
+    giftAcceptBtn.addEventListener('click', (e) => {
+      spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 28);
+      showToast('Sending the biggest bestie smile from Lucknow to Gujarat!');
+      closeGiftScene();
+    });
+  }
+  if (giftSwitchBtn) {
+    giftSwitchBtn.addEventListener('click', () => {
+      const next = GIFT_SCENES[activeGiftId]?.nextId || 'silk';
+      openGiftScene(next);
+    });
+  }
+
+  function renderCouponOpenHTML(c) {
+    const hasScene = Boolean(GIFT_SCENES[c.id]);
+    const tag = hasScene ? '<span class="coupon-replay-tag">Tap to Open Gift Scene \u2728</span>' : '';
+    return `<span class="coupon-label">${c.label} &middot; Unlocked</span><h3 class="coupon-title">${c.title}</h3><p class="coupon-desc">${c.desc}</p>${tag}`;
+  }
+
   if (couponsGrid) {
     COUPONS.forEach((c) => {
       const alreadyOpen = openedCoupons.includes(c.id);
@@ -328,20 +422,24 @@
       card.type = 'button';
       card.className = `coupon-card${alreadyOpen ? ' is-opened' : ''}`;
       card.innerHTML = alreadyOpen
-        ? `<span class="coupon-label">${c.label} &middot; Unlocked</span><h3 class="coupon-title">${c.title}</h3><p class="coupon-desc">${c.desc}</p>`
+        ? renderCouponOpenHTML(c)
         : `<span class="coupon-seal">${c.num}</span><span class="coupon-label">${c.label}</span><h3 class="coupon-title">Sealed Pass</h3><span class="coupon-hint">Tap to unlock</span>`;
       card.addEventListener('click', (e) => {
         if (!openedCoupons.includes(c.id)) {
           openedCoupons.push(c.id);
           saveKey(STORAGE_KEYS.coupons, openedCoupons);
           card.classList.add('is-opened');
-          card.innerHTML = `<span class="coupon-label">${c.label} &middot; Unlocked</span><h3 class="coupon-title">${c.title}</h3><p class="coupon-desc">${c.desc}</p>`;
+          card.innerHTML = renderCouponOpenHTML(c);
           spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 16);
           updateCouponProgress();
-          if (openedCoupons.length === COUPONS.length) {
-            showToast('All 6 bestie passes unlocked—always here for you, Divya!');
+          if (GIFT_SCENES[c.id]) {
+            openGiftScene(c.id);
+          } else if (openedCoupons.length === COUPONS.length) {
+            showToast('All 6 bestie passes unlocked—always here for you, Divu!');
             spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.4, 34);
           }
+        } else if (GIFT_SCENES[c.id]) {
+          openGiftScene(c.id);
         } else {
           spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 8);
         }
@@ -764,6 +862,57 @@
     requestAnimationFrame(tickFireworks);
   }
   tickFireworks();
+
+  // Lord Krishna Peaceful Blessing Cycler
+  const KRISHNA_BLESSINGS = [
+    'May Lord Krishna’s gentle flute bring quiet peace to your heart whenever life feels heavy, my bestie Divu.',
+    'Radhe Radhe, Divu — just like a peacock feather keeps its beauty in every storm, may your gentle soul stay calm and bright.',
+    'Whenever you feel alone, remember Kanha ji hears every unspoken prayer and watches over every step you take.',
+    'May 2027 bring Vrindavan-like peace to your mind, warmth to your mornings, and loyal smiles to your days.',
+    'Your devotion is your strength, my khushi — may Lord Krishna bless your heart with happiness that stays forever.',
+  ];
+  let krishnaIdx = 0;
+  const krishnaBtn = document.getElementById('krishna-blessing-btn');
+  const krishnaText = document.getElementById('krishna-blessing-text');
+  if (krishnaBtn && krishnaText) {
+    krishnaBtn.addEventListener('click', (e) => {
+      krishnaText.classList.add('is-switching');
+      spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 16);
+      setTimeout(() => {
+        krishnaIdx = (krishnaIdx + 1) % KRISHNA_BLESSINGS.length;
+        krishnaText.textContent = `\u201C${KRISHNA_BLESSINGS[krishnaIdx]}\u201D`;
+        krishnaText.classList.remove('is-switching');
+      }, 240);
+      showToast('Radhe Radhe — peaceful blessings for my bestie Divu!');
+    });
+  }
+
+  // Dairy Milk Silk & Butterscotch Treat Promise Button
+  const claimTreatBtn = document.getElementById('claim-treat-btn');
+  const claimTreatLabel = document.getElementById('claim-treat-label');
+  if (claimTreatBtn && claimTreatLabel) {
+    claimTreatBtn.addEventListener('click', (e) => {
+      claimTreatLabel.textContent = 'Reserved for Divu ✓';
+      spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 22);
+      openGiftScene('silk');
+    });
+  }
+
+  // Smooth Scroll-Reveal Animations
+  const revealItems = document.querySelectorAll('.reveal-on-scroll');
+  if ('IntersectionObserver' in window && revealItems.length) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach((el) => observer.observe(el));
+  } else {
+    revealItems.forEach((el) => el.classList.add('is-revealed'));
+  }
 
   const initialHash = (window.location.hash || '').replace('#', '');
   if (PAGES.includes(initialHash) && initialHash !== 'welcome') goToPage(initialHash, true);

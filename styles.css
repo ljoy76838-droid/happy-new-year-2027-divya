@@ -1083,6 +1083,197 @@ body::before {
   color: var(--ink-muted);
 }
 
+/* Smooth Scroll-Reveal Animation */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Lord Krishna Bansuri & Mor Pankh Peace Card */
+.krishna-blessing-card {
+  position: relative;
+  margin: 44px auto 0;
+  max-width: 860px;
+  background: linear-gradient(155deg, rgba(255, 251, 243, 0.96) 0%, rgba(226, 240, 238, 0.90) 100%);
+  border: 1px solid rgba(46, 93, 97, 0.24);
+  border-radius: 26px;
+  padding: 18px 18px 28px;
+  box-shadow: 0 22px 54px -22px rgba(24, 63, 82, 0.24);
+  overflow: hidden;
+  text-align: center;
+}
+
+.krishna-aura {
+  position: absolute;
+  inset: -30% auto auto 50%;
+  transform: translateX(-50%);
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 206, 134, 0.28) 0%, rgba(124, 192, 190, 0.16) 45%, transparent 72%);
+  animation: auraBreathe 5.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes auraBreathe {
+  0%, 100% { transform: translateX(-50%) scale(0.92); opacity: 0.7; }
+  50% { transform: translateX(-50%) scale(1.12); opacity: 1; }
+}
+
+.krishna-frame {
+  position: relative;
+  z-index: 1;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(188, 134, 46, 0.32);
+  background: #e9efe9;
+  animation: gentleBob 6.2s ease-in-out infinite;
+}
+
+@keyframes gentleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.krishna-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.krishna-sparkle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff6d1;
+  box-shadow: 0 0 12px 3px rgba(242, 202, 108, 0.85);
+  animation: twinkleDot 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ks-1 { top: 22%; left: 18%; animation-delay: 0s; }
+.ks-2 { top: 34%; right: 20%; animation-delay: 1.1s; }
+.ks-3 { bottom: 26%; left: 56%; animation-delay: 2.1s; }
+
+@keyframes twinkleDot {
+  0%, 100% { transform: scale(0.5); opacity: 0.35; }
+  50% { transform: scale(1.35); opacity: 1; }
+}
+
+.krishna-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+  margin: 22px auto 0;
+  padding: 0 8px;
+}
+
+.krishna-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3.6vw, 2.2rem);
+  font-weight: 500;
+  color: var(--teal-deep);
+}
+
+.krishna-blessing-text {
+  margin: 0 auto 20px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.16rem, 2.6vw, 1.38rem);
+  line-height: 1.55;
+  color: var(--ink);
+  min-height: 54px;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.krishna-blessing-text.is-switching {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* Dairy Milk Silk & Butterscotch Treat Card */
+.treat-card {
+  margin: 34px auto 0;
+  max-width: 860px;
+  background: linear-gradient(155deg, #fffdf8 0%, #f8eef4 52%, #fcf0dc 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: 26px;
+  padding: clamp(18px, 3.5vw, 28px);
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+@media (min-width: 760px) {
+  .treat-card {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 32px;
+  }
+}
+
+.treat-frame {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid rgba(110, 62, 128, 0.2);
+  background: #f9f0e2;
+  animation: gentleBob 5.6s ease-in-out infinite reverse;
+}
+
+.treat-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.treat-copy {
+  text-align: center;
+}
+
+@media (min-width: 760px) {
+  .treat-copy { text-align: left; }
+}
+
+.treat-eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6b3f82;
+  margin-bottom: 8px;
+}
+
+.treat-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.58rem, 3.2vw, 2.05rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--accent-deep);
+}
+
+.treat-body {
+  margin: 0 0 22px;
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  line-height: 1.68;
+}
+
 /* PAGE 3: STATIONERY LETTER */
 .stationery-sheet {
   background: linear-gradient(180deg, #fffefd 0%, #fcf5ea 100%);
@@ -1609,6 +1800,155 @@ body::before {
 
 .modal-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .modal-note { margin: 12px 0 0; font-size: 0.76rem; color: var(--ink-soft); }
+
+/* Animated Gift-Opening Scene Modal */
+.gift-modal-card {
+  max-width: 540px;
+  padding: 22px 20px 24px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fffdf9 0%, #fcf2e4 100%);
+}
+
+.gift-reveal-stage {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  aspect-ratio: 4 / 3;
+  background: #f8e9d6;
+  border: 1px solid var(--border-gold);
+}
+
+.gift-scene-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.gift-scene-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.08);
+  opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+
+.gift-modal-card.is-revealed .gift-scene-img {
+  transform: scale(1);
+  opacity: 1;
+  animation: giftSlowDrift 7s ease-in-out 0.9s infinite;
+}
+
+@keyframes giftSlowDrift {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+.gift-unboxing-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: linear-gradient(155deg, #fbead4 0%, #f4d6c4 52%, #dcebe9 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  transition: opacity 0.48s ease, transform 0.48s ease;
+}
+
+.gift-modal-card.is-revealed .gift-unboxing-overlay {
+  opacity: 0;
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+.gift-box-anim {
+  position: relative;
+  width: 82px;
+  height: 76px;
+  animation: giftWobble 0.65s ease-in-out infinite;
+}
+
+@keyframes giftWobble {
+  0%, 100% { transform: rotate(-4deg) scale(1); }
+  50% { transform: rotate(4deg) scale(1.06); }
+}
+
+.gift-body {
+  position: absolute;
+  bottom: 0;
+  left: 6px;
+  right: 6px;
+  height: 50px;
+  background: linear-gradient(180deg, #9d4534, #7c3123);
+  border-radius: 6px;
+  box-shadow: 0 10px 22px -10px rgba(72, 24, 14, 0.5);
+}
+
+.gift-lid {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: linear-gradient(180deg, #b8533f, #8f3b2b);
+  border-radius: 5px;
+  transform-origin: left bottom;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gift-modal-card.is-opening-lid .gift-lid {
+  transform: rotate(-38deg) translate(-12px, -24px);
+}
+
+.gift-ribbon-v {
+  position: absolute;
+  top: 10px;
+  bottom: 0;
+  left: 50%;
+  width: 12px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #e7bf6e, #f7df9d, #d4a146);
+  border-radius: 2px;
+}
+
+.gift-opening-label {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.16rem;
+  color: var(--accent-deep);
+}
+
+.gs-1 { top: 14%; left: 16%; animation-delay: 0s; }
+.gs-2 { top: 18%; right: 18%; animation-delay: 0.7s; }
+.gs-3 { bottom: 20%; left: 22%; animation-delay: 1.4s; }
+.gs-4 { bottom: 24%; right: 16%; animation-delay: 2.0s; }
+
+.gift-scene-caption {
+  margin: 0 auto 18px;
+  max-width: 440px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.14rem;
+  line-height: 1.52;
+  color: var(--ink-muted);
+}
+
+.coupon-replay-tag {
+  margin-top: 6px;
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal-deep);
+  background: rgba(217, 236, 234, 0.75);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
 
 .toast {
   position: fixed;
