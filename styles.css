@@ -1558,8 +1558,32 @@ body::before {
 .peacock-emblem {
   display: flex;
   justify-content: center;
-  margin-bottom: 10px;
-  filter: drop-shadow(0 0 12px rgba(158, 217, 214, 0.35));
+  margin-bottom: 14px;
+}
+
+.peacock-medallion-img {
+  width: 112px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 999px;
+  border: 1.5px solid rgba(240, 211, 148, 0.72);
+  box-shadow: 0 0 26px rgba(158, 217, 214, 0.38), 0 10px 24px -10px rgba(0, 0, 0, 0.45);
+  animation: gentleBob 5.8s ease-in-out infinite;
+}
+
+.morpankh-crest {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.morpankh-crest-img {
+  width: min(260px, 78%);
+  aspect-ratio: 691 / 417;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 10px 24px -14px rgba(24, 63, 82, 0.38);
 }
 
 .finale-sky-actions { display: flex; justify-content: center; margin-bottom: 36px; }
