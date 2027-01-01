@@ -323,8 +323,8 @@
 
   const GIFT_SCENES = {
     silk: {
-      img: 'assets/gift-silk.jpg',
-      alt: 'Friendly best friends under fairy lights with him handing a Dairy Milk Silk bar to Divu',
+      img: 'assets/gift-silk.jpg?v=2',
+      alt: 'Soft anime best friends under twilight fairy lights with him handing a Dairy Milk Silk bar to Divu',
       eyebrow: 'Gift Pass 02 \u00B7 Dairy Milk Silk',
       title: 'A Silk Just for My Divu',
       caption: '\u201CHere you go, my bestie Divu \u2014 smooth Dairy Milk Silk straight from Lucknow, just to make you smile extra wide!\u201D',
@@ -332,8 +332,8 @@
       nextLabel: 'See Butterscotch Ice Cream \u2192',
     },
     butterscotch: {
-      img: 'assets/gift-icecream.jpg',
-      alt: 'Friendly best friends under fairy lights with him handing golden butterscotch ice cream to Divu',
+      img: 'assets/gift-icecream.jpg?v=2',
+      alt: 'Soft anime best friends under twilight fairy lights with him handing golden butterscotch ice cream to Divu',
       eyebrow: 'Gift Pass 03 \u00B7 Butterscotch Ice Cream',
       title: 'Butterscotch Scoops for My Khushi',
       caption: '\u201CTwo creamy golden scoops of butterscotch ice cream \u2014 calm evening, fairy lights, zero loneliness, pure smiles!\u201D',
