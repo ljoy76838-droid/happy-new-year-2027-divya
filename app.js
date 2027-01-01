@@ -36,7 +36,7 @@
     {
       tag: 'Lantern IV',
       title: 'Your sweetest little joys',
-      secret: 'Dairy Milk Silk, butterscotch ice cream, misty waterfalls, long drives, and real care—you deserve every single happiness on earth.',
+      secret: 'Dairy Milk Silk, butterscotch ice cream, peaceful evenings, and real care—you deserve every single happiness on earth.',
     },
     {
       tag: 'Lantern V',
@@ -70,14 +70,14 @@
       num: '03',
       label: 'Pass Three',
       title: 'Butterscotch Ice Cream Date',
-      desc: 'Big crunchy golden butterscotch scoops completely on me the day Lucknow finally meets Ahmedabad, Gujarat—with zero hurry.',
+      desc: 'Big crunchy golden butterscotch scoops whenever life brings Lucknow and Ahmedabad, Gujarat together—zero hurry, pure calm.',
     },
     {
       id: 'peace',
       num: '04',
       label: 'Pass Four',
-      title: 'Long Drive & Waterfall Trip',
-      desc: 'Windows down, peaceful playlist on, a scenic long drive with Anuj straight to a misty waterfall—zero noise, just pure calm.',
+      title: 'A Peaceful Corner, Always',
+      desc: 'No noise, no pressure, no fake expectations. Whenever life feels heavy, come sit in the calm of real friendship.',
     },
     {
       id: 'krishna',
@@ -98,7 +98,7 @@
   const FRIEND_NOTES = [
     'Whenever the world feels quiet and lonely, Divya, remember: Kanha ji watches over your heart, and your bestie in Lucknow is always right here with you.',
     'May Lord Krishna bless your 2027 with the exact peace your gentle soul always wishes for.',
-    'One day soon: a scenic long drive, a misty waterfall, Dairy Milk Silk, butterscotch ice cream, and endless laughter—promised.',
+    'May 2027 bring you sweet little joys—Dairy Milk Silk, butterscotch ice cream, peaceful breeze, and genuine smiles.',
     'You may feel like you have no friends around sometimes, yet you have a real, loyal bestie who cares about you deeply from miles away.',
     'Radhe Radhe, my bestie—never let a lonely evening trick you into forgetting how valued and loved you are.',
     'You do not have to be strong every single hour. Come talk whenever you want—I am always listening.',
@@ -352,9 +352,9 @@
     peace: {
       img: 'assets/bestu-stars.jpg',
       alt: 'Two best friends sitting peacefully side by side under starry sky and floating lanterns',
-      eyebrow: 'Gift Pass 04 \u00B7 Long Drive & Waterfall',
-      title: 'Long Drive & Waterfall Trip',
-      caption: '\u201CWindows down, calm playlist on, a scenic long drive with your Bestu \uD83C\uDF80 Anuj straight to a misty waterfall!\u201D',
+      eyebrow: 'Gift Pass 04 \u00B7 Calm Peace',
+      title: 'A Peaceful Corner, Always',
+      caption: '\u201CZero noise, zero drama, zero pressure \u2014 just calm skies and loyal friendship whenever your heart needs rest.\u201D',
       nextId: 'krishna',
       nextLabel: 'See Kanha Ji Blessing \u2192',
     },
@@ -1055,17 +1055,6 @@
       bestuPingText.textContent = BESTU_REASSURANCES[bestuPingIdx];
       spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 18);
       showToast('Your Bestu \uD83C\uDF80 Anuj is right here with you!');
-    });
-  }
-
-  // Save Waterfall & Long Drive Dream Trip button
-  const saveDriveBtn = document.getElementById('save-drive-btn');
-  const saveDriveLabel = document.getElementById('save-drive-label');
-  if (saveDriveBtn && saveDriveLabel) {
-    saveDriveBtn.addEventListener('click', (e) => {
-      saveDriveLabel.textContent = 'Dream Trip Locked In \u2713';
-      spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 24);
-      showToast('Waterfall & long drive with Anuj (Bestu \uD83C\uDF80) saved for 2027!');
     });
   }
 
