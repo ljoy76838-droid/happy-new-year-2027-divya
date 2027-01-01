@@ -1,0 +1,770 @@
+(() => {
+  'use strict';
+
+  const PAGES = ['welcome', 'distance', 'khushi', 'letter', 'surprises', 'finale'];
+  const STORAGE_KEYS = {
+    smiles: 'divya_2027_smiles',
+    coupons: 'divya_2027_coupons',
+    wishes: 'divya_2027_wishes',
+  };
+
+  const WHISPERS = [
+    'Over a thousand kilometers away, yet one honest text from you still fixes my whole mood.',
+    'Friendship does not measure distance in kilometers—only in trust, care, and showing up.',
+    'Lucknow and Gujarat may be two different skies, but my bestie stays right at the center of my prayers.',
+    'Some people leave when things get quiet; true besties stay steady from miles away.',
+    'Every time you smile in Gujarat, things feel a little lighter in Lucknow too.',
+    'Same team, zero drama, forever rooting for each other.',
+  ];
+
+  const LANTERNS = [
+    {
+      tag: 'Lantern I',
+      title: 'Why you are my khushi',
+      secret: 'Because your warmth is real. Even a five-minute catch-up with you brings calm and genuine laughter into the day.',
+    },
+    {
+      tag: 'Lantern II',
+      title: 'How genuinely you care',
+      secret: 'You notice the tiny things most people overlook—when someone sounds tired, quiet, or low. That kind of heart is rare.',
+    },
+    {
+      tag: 'Lantern III',
+      title: 'Zero fake vibes',
+      secret: 'With you there is no pretending or filtering. Just honest friendship, real talk, and complete comfort.',
+    },
+    {
+      tag: 'Lantern IV',
+      title: 'Loyal across states',
+      secret: 'Not everyone keeps a friendship strong from Lucknow to Gujarat. You make the miles feel effortless.',
+    },
+    {
+      tag: 'Lantern V',
+      title: 'My safest advice corner',
+      secret: 'Whenever life gets confusing, you give me the clearest, kindest truth without ever judging.',
+    },
+    {
+      tag: 'Lantern VI',
+      title: 'A friend for every season',
+      secret: 'Through wins, stress, boring days, and big dreams—I am glad it is you walking alongside me into 2027.',
+    },
+  ];
+
+  const COUPONS = [
+    {
+      id: 'rant',
+      num: '01',
+      label: 'Pass One',
+      title: 'Anytime Call & Listen',
+      desc: 'No rush, no judgment. Good for venting, overthinking, gossiping, or simply sitting quietly on call whenever you need a friend.',
+    },
+    {
+      id: 'chai',
+      num: '02',
+      label: 'Pass Two',
+      title: 'Chai & Favorite Snacks',
+      desc: 'The day Lucknow meets Gujarat—your favorite food, desserts, and endless chai are completely on me.',
+    },
+    {
+      id: 'team',
+      num: '03',
+      label: 'Pass Three',
+      title: 'Always On Your Team',
+      desc: 'Whether it is an exam, a big goal, or a tough day, I will be the loudest voice cheering for you without hesitation.',
+    },
+    {
+      id: 'truth',
+      num: '04',
+      label: 'Pass Four',
+      title: 'Honest Advice & Comfort',
+      desc: 'When everyone else gives noise, you get straight, caring honesty paired with full backup.',
+    },
+    {
+      id: 'favor',
+      num: '05',
+      label: 'Pass Five',
+      title: 'One Favor, No Questions',
+      desc: 'Any small surprise, help, or plan you ask for in 2027—consider it already promised.',
+    },
+    {
+      id: 'secret',
+      num: '06',
+      label: 'Secret Keepsake',
+      title: 'My Honest Thank You',
+      desc: 'Thank you for caring for me the way you do, Divya. Whatever changes in 2027, my respect and care for my bestie will not.',
+    },
+  ];
+
+  const FRIEND_NOTES = [
+    'You do not have to be strong every single hour, Divya—you always have a safe friend in Lucknow to talk things through with.',
+    'May 2027 treat your kind heart as gently as you treat everyone else’s.',
+    'You are genuinely one of the best things that ever happened to my friend circle—never doubt how much you are valued.',
+    'If a hard day makes you feel small, remember there is someone across the map who is proud of how far you have come.',
+    'True friendship does not fade over distance; it simply gets stronger, quieter, and more unbreakable.',
+    'Here is to hoping your smile stays loud, your sleep stays peaceful, and your worries stay tiny all year.',
+    'Calling you my khushi is not just a nickname—it is simply the truth about what your friendship brings.',
+    'Whenever you need someone to tell you "you have got this," text me—I will say it ten times over.',
+    'Thank you for never letting distance turn two close friends into strangers.',
+    'Happy New Year, bestie! May 2027 give you every bit of happiness you quietly wish for.',
+  ];
+
+  let currentPage = 'welcome';
+  let smileCount = readInt(STORAGE_KEYS.smiles, 0);
+  let openedCoupons = readJSON(STORAGE_KEYS.coupons, []);
+  let savedWishes = readJSON(STORAGE_KEYS.wishes, []);
+  let currentLineIdx = 0;
+  let whisperIdx = 0;
+  let letterTimers = [];
+
+  const siteHeader = document.getElementById('site-header');
+  const chapterProgress = document.getElementById('chapter-progress');
+  const chapterProgressFill = document.getElementById('chapter-progress-fill');
+  const mobileDock = document.getElementById('mobile-dock');
+  const curtain = document.getElementById('transition-curtain');
+  const toastEl = document.getElementById('toast');
+  const openEnvelopeBtn = document.getElementById('open-envelope-btn');
+  const envelopeCard = document.getElementById('envelope-card');
+  const musicToggle = document.getElementById('music-toggle');
+
+  function readInt(key, fallback) {
+    try {
+      const val = parseInt(localStorage.getItem(key) || '', 10);
+      return Number.isFinite(val) ? val : fallback;
+    } catch { return fallback; }
+  }
+  function readJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch { return fallback; }
+  }
+  function saveKey(key, value) {
+    try {
+      localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
+    } catch { /* ignore */ }
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2500);
+  }
+
+  // Navigation
+  function goToPage(target, skipCurtain = false) {
+    if (!PAGES.includes(target)) target = 'welcome';
+    if (target === currentPage && !skipCurtain) return;
+
+    const performSwitch = () => {
+      document.querySelectorAll('.story-page').forEach((sec) => {
+        sec.classList.toggle('is-active', sec.dataset.page === target);
+      });
+      currentPage = target;
+
+      const isCover = target === 'welcome';
+      const isNight = target === 'finale';
+      siteHeader.classList.toggle('is-hidden', isCover);
+      siteHeader.classList.toggle('is-night', isNight);
+      chapterProgress.classList.toggle('is-hidden', isCover);
+      mobileDock.classList.toggle('is-hidden', isCover);
+      mobileDock.classList.toggle('is-night', isNight);
+
+      document.querySelectorAll('.nav-link, .dock-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.go === target);
+      });
+
+      const idx = PAGES.indexOf(target);
+      chapterProgressFill.style.width = `${idx <= 0 ? 0 : (idx / (PAGES.length - 1)) * 100}%`;
+
+      try {
+        history.replaceState(null, '', target === 'welcome' ? '#welcome' : `#${target}`);
+      } catch { /* ignore */ }
+
+      window.scrollTo({ top: 0, behavior: 'auto' });
+
+      if (target === 'letter') playLetterReveal();
+      if (target === 'finale') {
+        resizeFireworks();
+        setTimeout(() => launchCelebrationSalvo(), 320);
+      }
+    };
+
+    if (skipCurtain) {
+      performSwitch();
+      return;
+    }
+
+    curtain.classList.add('is-active');
+    setTimeout(() => {
+      performSwitch();
+      setTimeout(() => curtain.classList.remove('is-active'), 260);
+    }, 280);
+  }
+
+  document.querySelectorAll('[data-go]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      if (el.dataset.go) {
+        spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 10);
+        goToPage(el.dataset.go);
+      }
+    });
+  });
+
+  if (openEnvelopeBtn) {
+    openEnvelopeBtn.addEventListener('click', () => {
+      if (envelopeCard.classList.contains('is-opening')) return;
+      envelopeCard.classList.add('is-opening');
+      const rect = envelopeCard.getBoundingClientRect();
+      spawnSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 26);
+      startMusicBoxSoftly();
+      setTimeout(() => {
+        goToPage('distance');
+        setTimeout(() => envelopeCard.classList.remove('is-opening'), 600);
+      }, 900);
+    });
+  }
+
+  // Live 2027 clock (IST)
+  const yearClockEl = document.getElementById('year-clock');
+  const newYearStartMs = Date.parse('2027-01-01T00:00:00+05:30');
+  function updateYearClock() {
+    if (!yearClockEl) return;
+    const diff = Math.abs(Date.now() - newYearStartMs);
+    const totalSec = Math.floor(diff / 1000);
+    const hrs = Math.floor(totalSec / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+    const pad = (n) => String(n).padStart(2, '0');
+    yearClockEl.textContent = hrs >= 48
+      ? `${Math.floor(hrs / 24)}d ${pad(hrs % 24)}h`
+      : `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+  }
+  updateYearClock();
+  setInterval(updateYearClock, 1000);
+
+  // Page 1: Send a Smile
+  const sendSmileBtn = document.getElementById('send-smile-btn');
+  const smileCounterLine = document.getElementById('smile-counter-line');
+  const whisperEl = document.getElementById('distance-whisper');
+
+  function renderSmileCounter() {
+    if (!smileCounterLine) return;
+    const noun = smileCount === 1 ? 'smile' : 'smiles';
+    smileCounterLine.innerHTML = `<strong id="smile-count">${smileCount}</strong> ${noun} sent across the sky today`;
+  }
+  renderSmileCounter();
+
+  if (sendSmileBtn) {
+    sendSmileBtn.addEventListener('click', (e) => {
+      smileCount += 1;
+      saveKey(STORAGE_KEYS.smiles, String(smileCount));
+      renderSmileCounter();
+      whisperIdx = (whisperIdx + 1) % WHISPERS.length;
+      if (whisperEl) whisperEl.textContent = WHISPERS[whisperIdx];
+      spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 18);
+      showToast('Smile caught in Lucknow—sending a big bright one right back to Gujarat!');
+    });
+  }
+
+  // Page 2: Lantern Truth Cards
+  const lanternGrid = document.getElementById('lantern-grid');
+  if (lanternGrid) {
+    LANTERNS.forEach((item) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lantern-card';
+      btn.innerHTML = `
+        <span class="lantern-tag">${item.tag}</span>
+        <span class="lantern-title">${item.title}</span>
+        <span class="lantern-secret is-hidden">${item.secret}</span>
+      `;
+      btn.addEventListener('click', (e) => {
+        const isOpen = btn.classList.toggle('is-open');
+        btn.querySelector('.lantern-secret').classList.toggle('is-hidden', !isOpen);
+        if (isOpen) spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 10);
+      });
+      lanternGrid.appendChild(btn);
+    });
+  }
+
+  // Page 3: Letter ink reveal
+  const unfoldLetterBtn = document.getElementById('unfold-letter-btn');
+  function playLetterReveal() {
+    letterTimers.forEach(clearTimeout);
+    letterTimers = [];
+    const paras = document.querySelectorAll('#letter-body .letter-para');
+    const signoff = document.getElementById('letter-signoff');
+    paras.forEach((p) => p.classList.add('is-fading'));
+    if (signoff) signoff.classList.add('is-fading');
+    paras.forEach((p, idx) => {
+      letterTimers.push(setTimeout(() => p.classList.remove('is-fading'), 180 + idx * 360));
+    });
+    if (signoff) {
+      letterTimers.push(setTimeout(() => signoff.classList.remove('is-fading'), 180 + paras.length * 360));
+    }
+  }
+  if (unfoldLetterBtn) unfoldLetterBtn.addEventListener('click', playLetterReveal);
+
+  // Page 4: Bestie Vault Coupons
+  const couponsGrid = document.getElementById('coupons-grid');
+  const progressBar = document.getElementById('surprise-progress-bar');
+  const progressText = document.getElementById('surprise-progress-text');
+  const vaultCompleteNote = document.getElementById('vault-complete-note');
+
+  function updateCouponProgress() {
+    const count = openedCoupons.length;
+    if (progressText) progressText.textContent = `${count} / ${COUPONS.length}`;
+    if (progressBar) progressBar.style.width = `${(count / COUPONS.length) * 100}%`;
+    if (vaultCompleteNote) vaultCompleteNote.classList.toggle('is-hidden', count < COUPONS.length);
+  }
+
+  if (couponsGrid) {
+    COUPONS.forEach((c) => {
+      const alreadyOpen = openedCoupons.includes(c.id);
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = `coupon-card${alreadyOpen ? ' is-opened' : ''}`;
+      card.innerHTML = alreadyOpen
+        ? `<span class="coupon-label">${c.label} &middot; Unlocked</span><h3 class="coupon-title">${c.title}</h3><p class="coupon-desc">${c.desc}</p>`
+        : `<span class="coupon-seal">${c.num}</span><span class="coupon-label">${c.label}</span><h3 class="coupon-title">Sealed Pass</h3><span class="coupon-hint">Tap to unlock</span>`;
+      card.addEventListener('click', (e) => {
+        if (!openedCoupons.includes(c.id)) {
+          openedCoupons.push(c.id);
+          saveKey(STORAGE_KEYS.coupons, openedCoupons);
+          card.classList.add('is-opened');
+          card.innerHTML = `<span class="coupon-label">${c.label} &middot; Unlocked</span><h3 class="coupon-title">${c.title}</h3><p class="coupon-desc">${c.desc}</p>`;
+          spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 16);
+          updateCouponProgress();
+          if (openedCoupons.length === COUPONS.length) {
+            showToast('All 6 bestie passes unlocked—always here for you, Divya!');
+            spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.4, 34);
+          }
+        } else {
+          spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 8);
+        }
+      });
+      couponsGrid.appendChild(card);
+    });
+    updateCouponProgress();
+  }
+
+  // Note deck
+  const deckNumber = document.getElementById('deck-number');
+  const deckQuote = document.getElementById('deck-quote');
+  const nextLineBtn = document.getElementById('next-line-btn');
+  const copyLineBtn = document.getElementById('copy-line-btn');
+
+  if (nextLineBtn && deckQuote && deckNumber) {
+    nextLineBtn.addEventListener('click', (e) => {
+      deckQuote.classList.add('is-switching');
+      spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 8);
+      setTimeout(() => {
+        currentLineIdx = (currentLineIdx + 1) % FRIEND_NOTES.length;
+        deckNumber.textContent = `Note ${currentLineIdx + 1} of ${FRIEND_NOTES.length}`;
+        deckQuote.textContent = `\u201C${FRIEND_NOTES[currentLineIdx]}\u201D`;
+        deckQuote.classList.remove('is-switching');
+      }, 220);
+    });
+  }
+  if (copyLineBtn) {
+    copyLineBtn.addEventListener('click', () => copyText(FRIEND_NOTES[currentLineIdx], 'Note copied to share!'));
+  }
+
+  // Page 5: Wish Jar & WhatsApp
+  const wishForm = document.getElementById('wish-form');
+  const wishInput = document.getElementById('wish-input');
+  const savedWishesEl = document.getElementById('saved-wishes');
+  const waReplyBtn = document.getElementById('wa-reply-btn');
+
+  function updateWhatsAppReplyHref() {
+    if (!waReplyBtn) return;
+    const latestWish = savedWishes.length > 0 ? savedWishes[savedWishes.length - 1] : null;
+    const msg = latestWish
+      ? `Heyy bestie! Just opened my Happy New Year 2027 surprise from Lucknow and it honestly made my day! Happy New Year to you too! My 2027 wish: "${latestWish}"`
+      : 'Heyy bestie! Just opened my Happy New Year 2027 surprise from Lucknow and I am smiling so much! Happy New Year 2027!';
+    waReplyBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  }
+
+  function renderWishes() {
+    if (!savedWishesEl) return;
+    savedWishesEl.innerHTML = '';
+    savedWishes.slice(-4).forEach((w) => {
+      const div = document.createElement('div');
+      div.className = 'wish-lantern-pill';
+      div.innerHTML = `<span>&ldquo;${escapeHtml(w)}&rdquo;</span><span class="wish-lantern-tag">Lit for 2027</span>`;
+      savedWishesEl.appendChild(div);
+    });
+    updateWhatsAppReplyHref();
+  }
+
+  if (wishForm && wishInput) {
+    wishForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = wishInput.value.trim();
+      if (!val) return;
+      savedWishes.push(val);
+      saveKey(STORAGE_KEYS.wishes, savedWishes);
+      wishInput.value = '';
+      renderWishes();
+      releaseSkyLantern();
+      launchCelebrationSalvo();
+      showToast('Your wish lantern is rising into the 2027 sky!');
+    });
+  }
+  renderWishes();
+
+  // Share Modal
+  const shareModal = document.getElementById('share-modal');
+  const shareOpenBtn = document.getElementById('share-open-btn');
+  const waShareTrigger = document.getElementById('wa-share-trigger');
+  const shareCloseBtn = document.getElementById('share-close-btn');
+  const shareTextarea = document.getElementById('share-message-input');
+  const waSendLink = document.getElementById('wa-send-link');
+  const copyShareBtn = document.getElementById('copy-share-btn');
+  const shareUrlNote = document.getElementById('share-url-note');
+
+  function getShareUrl() {
+    const href = window.location.href.split('#')[0];
+    return href.startsWith('http://') || href.startsWith('https://') ? href : '';
+  }
+
+  function openShareModal() {
+    const url = getShareUrl();
+    const defaultMsg = url
+      ? `Happy New Year 2027, my bestie Divya! I made a little multi-page surprise just for my khushi — from Lucknow to Gujarat, with a note, bestie passes, and lantern fireworks. Tap here and open the golden seal: ${url}`
+      : `Happy New Year 2027, my bestie Divya! I made a little multi-page surprise just for my khushi — from Lucknow to Gujarat!`;
+    if (shareTextarea) shareTextarea.value = defaultMsg;
+    if (waSendLink) waSendLink.href = `https://wa.me/?text=${encodeURIComponent(defaultMsg)}`;
+    if (shareUrlNote) shareUrlNote.textContent = url ? 'Single tap opens WhatsApp with your message and link ready to send.' : '';
+    shareModal.classList.remove('is-hidden');
+  }
+
+  if (shareTextarea && waSendLink) {
+    shareTextarea.addEventListener('input', () => {
+      waSendLink.href = `https://wa.me/?text=${encodeURIComponent(shareTextarea.value)}`;
+    });
+  }
+  if (shareOpenBtn) shareOpenBtn.addEventListener('click', openShareModal);
+  if (waShareTrigger) waShareTrigger.addEventListener('click', openShareModal);
+  if (shareCloseBtn) shareCloseBtn.addEventListener('click', () => shareModal.classList.add('is-hidden'));
+  if (shareModal) {
+    shareModal.addEventListener('click', (e) => {
+      if (e.target === shareModal) shareModal.classList.add('is-hidden');
+    });
+  }
+  if (copyShareBtn) copyShareBtn.addEventListener('click', () => copyText(shareTextarea.value, 'WhatsApp message copied!'));
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+    } else fallbackCopy(text, successMsg);
+  }
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast(successMsg); } catch { showToast('Please copy manually'); }
+    document.body.removeChild(ta);
+  }
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+
+  // Gentle Music Box (bright joyful G-major melody)
+  let audioCtx = null;
+  let musicPlaying = false;
+  let musicTimer = null;
+  let noteStep = 0;
+  const MELODY_HZ = [
+    392.00, 493.88, 587.33, 783.99, 739.99, 587.33, 493.88, 587.33,
+    329.63, 392.00, 493.88, 659.25, 587.33, 493.88, 392.00, 493.88,
+    261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 392.00,
+    293.66, 369.99, 440.00, 587.33, 523.25, 440.00, 392.00, 0,
+  ];
+
+  function playMusicNote() {
+    if (!musicPlaying || !audioCtx) return;
+    const freq = MELODY_HZ[noteStep % MELODY_HZ.length];
+    noteStep += 1;
+    if (freq > 0) {
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.03, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.45);
+    }
+    musicTimer = setTimeout(playMusicNote, 600);
+  }
+
+  function startMusicBoxSoftly() {
+    try {
+      const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextCtor) return;
+      if (!audioCtx) audioCtx = new AudioContextCtor();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (!musicPlaying) {
+        musicPlaying = true;
+        if (musicToggle) musicToggle.classList.add('is-playing');
+        playMusicNote();
+      }
+    } catch { /* ignore */ }
+  }
+
+  function stopMusicBox() {
+    musicPlaying = false;
+    clearTimeout(musicTimer);
+    if (musicToggle) musicToggle.classList.remove('is-playing');
+  }
+
+  if (musicToggle) {
+    musicToggle.addEventListener('click', () => (musicPlaying ? stopMusicBox() : startMusicBoxSoftly()));
+  }
+
+  // Ambient Canvas: Floating Marigold Petals & Star Sparkle Bursts
+  const ambientCanvas = document.getElementById('ambient-canvas');
+  const actx = ambientCanvas ? ambientCanvas.getContext('2d') : null;
+  let petals = [];
+  let burstStars = [];
+
+  function resizeAmbient() {
+    if (!ambientCanvas) return;
+    ambientCanvas.width = window.innerWidth;
+    ambientCanvas.height = window.innerHeight;
+  }
+  resizeAmbient();
+  window.addEventListener('resize', resizeAmbient);
+
+  const PETAL_COLORS = ['rgba(232, 178, 72, 0.50)', 'rgba(244, 206, 138, 0.52)', 'rgba(218, 138, 102, 0.42)', 'rgba(130, 184, 182, 0.36)'];
+  for (let i = 0; i < 24; i++) {
+    petals.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: 4 + Math.random() * 5.5,
+      vx: -0.3 + Math.random() * 0.6,
+      vy: 0.32 + Math.random() * 0.62,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.025,
+      sway: Math.random() * Math.PI * 2,
+      color: PETAL_COLORS[i % PETAL_COLORS.length],
+    });
+  }
+
+  function spawnSparkleBurst(x, y, count = 12) {
+    const colors = ['#d99b2e', '#e8b95a', '#c96f4a', '#4d8a8e', '#f5dca4'];
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      const speed = 1.6 + Math.random() * 4.2;
+      burstStars.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.2,
+        size: 4 + Math.random() * 5,
+        rot: Math.random() * Math.PI,
+        alpha: 1,
+        color: colors[i % colors.length],
+      });
+    }
+  }
+
+  function drawFourPointStar(ctx, x, y, size, rot, color, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.globalAlpha = Math.max(0, alpha);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const r = i % 2 === 0 ? size : size * 0.34;
+      const a = (Math.PI * i) / 4;
+      if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+      else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  document.addEventListener('pointerdown', (e) => {
+    const tag = e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (currentPage === 'finale') launchFirework(e.clientX, e.clientY);
+    else if (tag !== 'BUTTON' && !e.target.closest('button')) spawnSparkleBurst(e.clientX, e.clientY, 6);
+  });
+
+  function tickAmbient() {
+    if (actx && ambientCanvas) {
+      actx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+
+      for (const p of petals) {
+        p.sway += 0.015;
+        p.x += p.vx + Math.sin(p.sway) * 0.45;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        if (p.y > ambientCanvas.height + 20) { p.y = -18; p.x = Math.random() * ambientCanvas.width; }
+        if (p.x > ambientCanvas.width + 20) p.x = -18;
+        if (p.x < -20) p.x = ambientCanvas.width + 18;
+        actx.save();
+        actx.translate(p.x, p.y);
+        actx.rotate(p.rot);
+        actx.fillStyle = p.color;
+        actx.beginPath();
+        actx.ellipse(0, 0, p.r, p.r * 0.56, 0, 0, Math.PI * 2);
+        actx.fill();
+        actx.restore();
+      }
+
+      for (let i = burstStars.length - 1; i >= 0; i--) {
+        const s = burstStars[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += 0.075;
+        s.rot += 0.08;
+        s.alpha -= 0.022;
+        if (s.alpha <= 0) { burstStars.splice(i, 1); continue; }
+        drawFourPointStar(actx, s.x, s.y, s.size, s.rot, s.color, s.alpha);
+      }
+    }
+    requestAnimationFrame(tickAmbient);
+  }
+  tickAmbient();
+
+  // Finale Canvas: Golden Starburst Fireworks & Rising Sky Lanterns
+  const fwCanvas = document.getElementById('fireworks-canvas');
+  const fctx = fwCanvas ? fwCanvas.getContext('2d') : null;
+  const launchBurstBtn = document.getElementById('launch-burst-btn');
+  let sparks = [];
+  let lanterns = [];
+
+  function resizeFireworks() {
+    if (!fwCanvas) return;
+    const parent = fwCanvas.parentElement;
+    fwCanvas.width = parent.clientWidth || window.innerWidth;
+    fwCanvas.height = Math.max(parent.scrollHeight, window.innerHeight);
+  }
+  window.addEventListener('resize', () => { if (currentPage === 'finale') resizeFireworks(); });
+
+  function launchFirework(x, y) {
+    if (!fwCanvas) return;
+    const palette = ['#ffe7a8', '#f5cb6e', '#ffeed4', '#9ed9d6', '#f2aa7a'];
+    const count = 42;
+    const starMode = Math.random() > 0.45;
+    for (let i = 0; i < count; i++) {
+      const a = (Math.PI * 2 * i) / count;
+      const spd = starMode
+        ? (i % 2 === 0 ? 3.5 : 1.7) + Math.random() * 0.6
+        : 1.4 + Math.random() * 3.4;
+      sparks.push({
+        x, y,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd,
+        alpha: 1,
+        decay: 0.011 + Math.random() * 0.01,
+        size: 1.7 + Math.random() * 2.2,
+        color: palette[i % palette.length],
+      });
+    }
+  }
+
+  function releaseSkyLantern() {
+    if (!fwCanvas) return;
+    lanterns.push({
+      x: 60 + Math.random() * Math.max(200, fwCanvas.width - 120),
+      y: fwCanvas.height - 60,
+      vy: 0.65 + Math.random() * 0.55,
+      sway: Math.random() * Math.PI * 2,
+      scale: 0.8 + Math.random() * 0.5,
+    });
+  }
+
+  function launchCelebrationSalvo() {
+    if (!fwCanvas) return;
+    resizeFireworks();
+    const w = fwCanvas.width;
+    const h = Math.min(fwCanvas.height, window.innerHeight);
+    launchFirework(w * 0.25, h * 0.26);
+    setTimeout(() => launchFirework(w * 0.75, h * 0.24), 260);
+    setTimeout(() => launchFirework(w * 0.50, h * 0.19), 520);
+  }
+
+  if (launchBurstBtn) {
+    launchBurstBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      launchCelebrationSalvo();
+      releaseSkyLantern();
+      releaseSkyLantern();
+    });
+  }
+
+  setInterval(() => {
+    if (currentPage === 'finale' && fwCanvas) {
+      const x = 60 + Math.random() * Math.max(200, fwCanvas.width - 120);
+      const y = 90 + Math.random() * Math.min(340, window.innerHeight * 0.42);
+      launchFirework(x, y);
+    }
+  }, 2400);
+
+  function tickFireworks() {
+    if (fctx && fwCanvas && currentPage === 'finale') {
+      fctx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+      for (let i = lanterns.length - 1; i >= 0; i--) {
+        const l = lanterns[i];
+        l.sway += 0.02;
+        l.y -= l.vy;
+        l.x += Math.sin(l.sway) * 0.4;
+        if (l.y < -40) { lanterns.splice(i, 1); continue; }
+        fctx.save();
+        fctx.translate(l.x, l.y);
+        fctx.scale(l.scale, l.scale);
+        const grad = fctx.createRadialGradient(0, 0, 2, 0, 0, 24);
+        grad.addColorStop(0, 'rgba(255, 232, 168, 0.94)');
+        grad.addColorStop(0.5, 'rgba(242, 180, 94, 0.46)');
+        grad.addColorStop(1, 'rgba(242, 180, 94, 0)');
+        fctx.fillStyle = grad;
+        fctx.beginPath();
+        fctx.arc(0, 0, 24, 0, Math.PI * 2);
+        fctx.fill();
+        fctx.fillStyle = 'rgba(255, 224, 152, 0.96)';
+        fctx.beginPath();
+        fctx.roundRect(-7, -10, 14, 18, 4);
+        fctx.fill();
+        fctx.restore();
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.985;
+        s.vy = s.vy * 0.985 + 0.026;
+        s.alpha -= s.decay;
+        if (s.alpha <= 0) { sparks.splice(i, 1); continue; }
+        fctx.save();
+        fctx.globalAlpha = Math.max(0, s.alpha);
+        fctx.fillStyle = s.color;
+        fctx.beginPath();
+        fctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        fctx.fill();
+        fctx.restore();
+      }
+    }
+    requestAnimationFrame(tickFireworks);
+  }
+  tickFireworks();
+
+  const initialHash = (window.location.hash || '').replace('#', '');
+  if (PAGES.includes(initialHash) && initialHash !== 'welcome') goToPage(initialHash, true);
+})();
