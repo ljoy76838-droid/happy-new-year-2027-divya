@@ -1322,6 +1322,13 @@ body::before {
 }
 
 .finale-inner { position: relative; z-index: 2; }
+.peacock-emblem {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 12px rgba(158, 217, 214, 0.35));
+}
+
 .finale-sky-actions { display: flex; justify-content: center; margin-bottom: 36px; }
 
 .promises-panel,

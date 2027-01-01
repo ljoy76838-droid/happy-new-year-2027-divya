@@ -20,92 +20,92 @@
   const LANTERNS = [
     {
       tag: 'Lantern I',
-      title: 'Why you are my khushi',
-      secret: 'Because your warmth is real. Even a five-minute catch-up with you brings calm and genuine laughter into the day.',
+      title: 'You are never alone',
+      secret: 'Even when days feel quiet and nobody is nearby, remember your bestie in Lucknow is always standing right beside you—one message away.',
     },
     {
       tag: 'Lantern II',
-      title: 'How genuinely you care',
-      secret: 'You notice the tiny things most people overlook—when someone sounds tired, quiet, or low. That kind of heart is rare.',
+      title: 'Your peaceful heart',
+      secret: 'In a loud world, you love peace and gentle honesty. That calm grace makes talking to you feel like fresh air.',
     },
     {
       tag: 'Lantern III',
-      title: 'Zero fake vibes',
-      secret: 'With you there is no pretending or filtering. Just honest friendship, real talk, and complete comfort.',
+      title: 'Kanha ji’s quiet blessing',
+      secret: 'As a true Krishna bhakt, you carry faith and softness in your soul. May Kanha ji always guard your smile and fill your path with calm.',
     },
     {
       tag: 'Lantern IV',
-      title: 'Loyal across states',
-      secret: 'Not everyone keeps a friendship strong from Lucknow to Gujarat. You make the miles feel effortless.',
+      title: 'Your sweetest little joys',
+      secret: 'Dairy Milk Silk, butterscotch ice cream, peaceful evenings, and real care—you deserve every single happiness on earth.',
     },
     {
       tag: 'Lantern V',
-      title: 'My safest advice corner',
-      secret: 'Whenever life gets confusing, you give me the clearest, kindest truth without ever judging.',
+      title: 'Why you are my khushi',
+      secret: 'Because your care is pure and real. You notice the little things most people overlook, and that kind of friend is priceless.',
     },
     {
       tag: 'Lantern VI',
-      title: 'A friend for every season',
-      secret: 'Through wins, stress, boring days, and big dreams—I am glad it is you walking alongside me into 2027.',
+      title: 'Always on your team',
+      secret: 'From Lucknow to Gujarat, across every season of 2027, you have one friend who will never leave you to face hard days alone.',
     },
   ];
 
   const COUPONS = [
     {
-      id: 'rant',
+      id: 'always',
       num: '01',
       label: 'Pass One',
-      title: 'Anytime Call & Listen',
-      desc: 'No rush, no judgment. Good for venting, overthinking, gossiping, or simply sitting quietly on call whenever you need a friend.',
+      title: 'Anytime "I Am Here" Call',
+      desc: 'Whenever loneliness shows up or you simply want to talk—zero rush, zero judgment, pure calm company from your bestie in Lucknow.',
     },
     {
-      id: 'chai',
+      id: 'silk',
       num: '02',
       label: 'Pass Two',
-      title: 'Chai & Favorite Snacks',
-      desc: 'The day Lucknow meets Gujarat—your favorite food, desserts, and endless chai are completely on me.',
+      title: 'Dairy Milk Silk Treat',
+      desc: 'A whole bar of smooth Dairy Milk Silk reserved for my khushi—guaranteed sweetness to brighten your mood anytime!',
     },
     {
-      id: 'team',
+      id: 'butterscotch',
       num: '03',
       label: 'Pass Three',
-      title: 'Always On Your Team',
-      desc: 'Whether it is an exam, a big goal, or a tough day, I will be the loudest voice cheering for you without hesitation.',
+      title: 'Butterscotch Ice Cream Date',
+      desc: 'Big crunchy golden butterscotch scoops completely on me the day Lucknow finally meets Gujarat—with zero hurry.',
     },
     {
-      id: 'truth',
+      id: 'peace',
       num: '04',
       label: 'Pass Four',
-      title: 'Honest Advice & Comfort',
-      desc: 'When everyone else gives noise, you get straight, caring honesty paired with full backup.',
+      title: 'A Peaceful Corner, Always',
+      desc: 'No noise, no pressure, no fake expectations. Whenever life feels heavy, come sit in the calm of real friendship.',
     },
     {
-      id: 'favor',
+      id: 'krishna',
       num: '05',
       label: 'Pass Five',
-      title: 'One Favor, No Questions',
-      desc: 'Any small surprise, help, or plan you ask for in 2027—consider it already promised.',
+      title: 'A Prayer to Kanha Ji For You',
+      desc: 'Radhe Radhe—may Lord Krishna surround your 2027 with protection, peaceful mornings, gentle victories, and unshakable joy.',
     },
     {
-      id: 'secret',
+      id: 'neveralone',
       num: '06',
       label: 'Secret Keepsake',
-      title: 'My Honest Thank You',
-      desc: 'Thank you for caring for me the way you do, Divya. Whatever changes in 2027, my respect and care for my bestie will not.',
+      title: 'You Are Never Alone',
+      desc: 'Whenever your mind whispers that you have no friends, open this card and remember: you have me, Divya. Always.',
     },
   ];
 
   const FRIEND_NOTES = [
-    'You do not have to be strong every single hour, Divya—you always have a safe friend in Lucknow to talk things through with.',
-    'May 2027 treat your kind heart as gently as you treat everyone else’s.',
-    'You are genuinely one of the best things that ever happened to my friend circle—never doubt how much you are valued.',
-    'If a hard day makes you feel small, remember there is someone across the map who is proud of how far you have come.',
-    'True friendship does not fade over distance; it simply gets stronger, quieter, and more unbreakable.',
-    'Here is to hoping your smile stays loud, your sleep stays peaceful, and your worries stay tiny all year.',
-    'Calling you my khushi is not just a nickname—it is simply the truth about what your friendship brings.',
-    'Whenever you need someone to tell you "you have got this," text me—I will say it ten times over.',
-    'Thank you for never letting distance turn two close friends into strangers.',
-    'Happy New Year, bestie! May 2027 give you every bit of happiness you quietly wish for.',
+    'Whenever the world feels quiet and lonely, Divya, remember: Kanha ji watches over your heart, and your bestie in Lucknow is always right here with you.',
+    'May Lord Krishna bless your 2027 with the exact peace your gentle soul always wishes for.',
+    'One day soon: Dairy Milk Silk, butterscotch ice cream, peaceful breeze, and endless laughter—promised.',
+    'You may feel like you have no friends around sometimes, yet you have a real, loyal bestie who cares about you deeply from miles away.',
+    'Radhe Radhe, my khushi—never let a lonely evening trick you into forgetting how valued and loved you are.',
+    'You do not have to be strong every single hour. Come talk whenever you want—I am always listening.',
+    'Peace suits you, Divya. May 2027 keep you far away from stress and close to everything calm and true.',
+    'If a rough day hits, treat yourself to butterscotch ice cream, smile gently, and remember I am cheering for you from Lucknow.',
+    'Calling you my khushi is not just a nickname—it is the honest truth about how much light you bring.',
+    'Happy New Year, bestie! Whatever happens this year, you never have to walk through it alone.',
   ];
 
   let currentPage = 'welcome';
@@ -499,14 +499,14 @@
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, now);
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.03, now + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+      gain.gain.exponentialRampToValueAtTime(0.024, now + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.65);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start(now);
-      osc.stop(now + 1.45);
+      osc.stop(now + 1.7);
     }
-    musicTimer = setTimeout(playMusicNote, 600);
+    musicTimer = setTimeout(playMusicNote, 760);
   }
 
   function startMusicBoxSoftly() {
