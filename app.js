@@ -11,9 +11,9 @@
   const WHISPERS = [
     'Over a thousand kilometers away, yet one honest text from you still fixes my whole mood.',
     'Friendship does not measure distance in kilometers—only in trust, care, and showing up.',
-    'Lucknow and Gujarat may be two different skies, but my bestie stays right at the center of my prayers.',
+    'Lucknow and Ahmedabad, Gujarat may be two different skies, but my bestie stays right at the center of my prayers.',
     'Some people leave when things get quiet; true besties stay steady from miles away.',
-    'Every time you smile in Gujarat, things feel a little lighter in Lucknow too.',
+    'Every time you smile in Ahmedabad, Gujarat, things feel a little lighter in Lucknow too.',
     'Same team, zero drama, forever rooting for each other.',
   ];
 
@@ -36,17 +36,17 @@
     {
       tag: 'Lantern IV',
       title: 'Your sweetest little joys',
-      secret: 'Dairy Milk Silk, butterscotch ice cream, peaceful evenings, and real care—you deserve every single happiness on earth.',
+      secret: 'Dairy Milk Silk, butterscotch ice cream, misty waterfalls, long drives, and real care—you deserve every single happiness on earth.',
     },
     {
       tag: 'Lantern V',
-      title: 'Why you are my khushi',
+      title: 'Why you are my bestie',
       secret: 'Because your care is pure and real. You notice the little things most people overlook, and that kind of friend is priceless.',
     },
     {
       tag: 'Lantern VI',
       title: 'Always on your team',
-      secret: 'From Lucknow to Gujarat, across every season of 2027, you have one friend who will never leave you to face hard days alone.',
+      secret: 'From Lucknow to Ahmedabad, Gujarat, across every season of 2027, you have one friend who will never leave you to face hard days alone.',
     },
   ];
 
@@ -63,21 +63,21 @@
       num: '02',
       label: 'Pass Two',
       title: 'Dairy Milk Silk Treat',
-      desc: 'A whole bar of smooth Dairy Milk Silk reserved for my khushi—guaranteed sweetness to brighten your mood anytime!',
+      desc: 'A whole bar of smooth Dairy Milk Silk reserved for my bestie—guaranteed sweetness to brighten your mood anytime!',
     },
     {
       id: 'butterscotch',
       num: '03',
       label: 'Pass Three',
       title: 'Butterscotch Ice Cream Date',
-      desc: 'Big crunchy golden butterscotch scoops completely on me the day Lucknow finally meets Gujarat—with zero hurry.',
+      desc: 'Big crunchy golden butterscotch scoops completely on me the day Lucknow finally meets Ahmedabad, Gujarat—with zero hurry.',
     },
     {
       id: 'peace',
       num: '04',
       label: 'Pass Four',
-      title: 'A Peaceful Corner, Always',
-      desc: 'No noise, no pressure, no fake expectations. Whenever life feels heavy, come sit in the calm of real friendship.',
+      title: 'Long Drive & Waterfall Trip',
+      desc: 'Windows down, peaceful playlist on, a scenic long drive with Anuj straight to a misty waterfall—zero noise, just pure calm.',
     },
     {
       id: 'krishna',
@@ -98,13 +98,13 @@
   const FRIEND_NOTES = [
     'Whenever the world feels quiet and lonely, Divya, remember: Kanha ji watches over your heart, and your bestie in Lucknow is always right here with you.',
     'May Lord Krishna bless your 2027 with the exact peace your gentle soul always wishes for.',
-    'One day soon: Dairy Milk Silk, butterscotch ice cream, peaceful breeze, and endless laughter—promised.',
+    'One day soon: a scenic long drive, a misty waterfall, Dairy Milk Silk, butterscotch ice cream, and endless laughter—promised.',
     'You may feel like you have no friends around sometimes, yet you have a real, loyal bestie who cares about you deeply from miles away.',
-    'Radhe Radhe, my khushi—never let a lonely evening trick you into forgetting how valued and loved you are.',
+    'Radhe Radhe, my bestie—never let a lonely evening trick you into forgetting how valued and loved you are.',
     'You do not have to be strong every single hour. Come talk whenever you want—I am always listening.',
     'Peace suits you, Divya. May 2027 keep you far away from stress and close to everything calm and true.',
     'If a rough day hits, treat yourself to butterscotch ice cream, smile gently, and remember I am cheering for you from Lucknow.',
-    'Calling you my khushi is not just a nickname—it is the honest truth about how much light you bring.',
+    'Calling you my bestie is not just a word—it is the honest truth about how much light you bring.',
     'Happy New Year, bestie! Whatever happens this year, you never have to walk through it alone.',
   ];
 
@@ -265,7 +265,7 @@
       whisperIdx = (whisperIdx + 1) % WHISPERS.length;
       if (whisperEl) whisperEl.textContent = WHISPERS[whisperIdx];
       spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 18);
-      showToast('Smile caught in Lucknow—sending a big bright one right back to Gujarat!');
+      showToast('Smile caught in Lucknow—sending a big bright one right back to Ahmedabad, Gujarat!');
     });
   }
 
@@ -352,9 +352,9 @@
     peace: {
       img: 'assets/bestu-stars.jpg',
       alt: 'Two best friends sitting peacefully side by side under starry sky and floating lanterns',
-      eyebrow: 'Gift Pass 04 \u00B7 Calm Peace',
-      title: 'A Peaceful Corner, Always',
-      caption: '\u201CZero noise, zero drama, zero pressure \u2014 just calm skies and loyal friendship whenever your heart needs rest.\u201D',
+      eyebrow: 'Gift Pass 04 \u00B7 Long Drive & Waterfall',
+      title: 'Long Drive & Waterfall Trip',
+      caption: '\u201CWindows down, calm playlist on, a scenic long drive with your Bestu \uD83C\uDF80 Anuj straight to a misty waterfall!\u201D',
       nextId: 'krishna',
       nextLabel: 'See Kanha Ji Blessing \u2192',
     },
@@ -562,8 +562,8 @@
   function openShareModal() {
     const url = getShareUrl();
     const defaultMsg = url
-      ? `Radhe Radhe & Happy New Year 2027, my khushi Divu! From your Bestu \uD83C\uDF80 Anuj (Lucknow \u2192 Gujarat) \u2014 I added 7 chapters of calm, surprises, and care just to remind you that you are never alone. Tap here and open the golden seal: ${url}`
-      : `Radhe Radhe & Happy New Year 2027, my khushi Divu! From your Bestu \uD83C\uDF80 Anuj!`;
+      ? `Radhe Radhe & Happy New Year 2027, my bestie Divu! From your Bestu \uD83C\uDF80 Anuj (Lucknow \u2192 Ahmedabad, Gujarat) \u2014 I made 7 peaceful chapters of care, calm, and surprises just to remind you that you are never alone. Tap here and open the golden seal: ${url}`
+      : `Radhe Radhe & Happy New Year 2027, my bestie Divu! From your Bestu \uD83C\uDF80 Anuj!`;
     if (shareTextarea) shareTextarea.value = defaultMsg;
     if (waSendLink) waSendLink.href = `https://wa.me/?text=${encodeURIComponent(defaultMsg)}`;
     if (shareUrlNote) shareUrlNote.textContent = url ? 'Single tap opens WhatsApp with your message and link ready to send.' : '';
@@ -913,7 +913,7 @@
     'Radhe Radhe, Divu — just like a peacock feather keeps its beauty in every storm, may your gentle soul stay calm and bright.',
     'Whenever you feel alone, remember Kanha ji hears every unspoken prayer and watches over every step you take.',
     'May 2027 bring Vrindavan-like peace to your mind, warmth to your mornings, and loyal smiles to your days.',
-    'Your devotion is your strength, my khushi — may Lord Krishna bless your heart with happiness that stays forever.',
+    'Your devotion is your strength, my bestie — may Lord Krishna bless your heart with happiness that stays forever.',
   ];
   let krishnaIdx = 0;
   const krishnaBtn = document.getElementById('krishna-blessing-btn');
@@ -1041,7 +1041,7 @@
   // Chapter V: Divu & Her Bestu Anuj — Ping Button
   const BESTU_REASSURANCES = [
     '\u201CI am right here with you, Divu \u2014 always.\u201D',
-    '\u201CYou are my heart\u2019s calm, my khushi. Never feel alone.\u201D',
+    '\u201CYou are my heart\u2019s calm, my bestie \uD83C\uDF80. Never feel alone.\u201D',
     '\u201CWhenever you say Bestu \uD83C\uDF80, Anuj shows up with his whole heart.\u201D',
     '\u201CRadhe Radhe, Divu \u2014 Kanha ji holds your peace, and I hold your back.\u201D',
     '\u201COne thousand kilometers apart, still the closest friendship I treasure.\u201D',
@@ -1055,6 +1055,17 @@
       bestuPingText.textContent = BESTU_REASSURANCES[bestuPingIdx];
       spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 18);
       showToast('Your Bestu \uD83C\uDF80 Anuj is right here with you!');
+    });
+  }
+
+  // Save Waterfall & Long Drive Dream Trip button
+  const saveDriveBtn = document.getElementById('save-drive-btn');
+  const saveDriveLabel = document.getElementById('save-drive-label');
+  if (saveDriveBtn && saveDriveLabel) {
+    saveDriveBtn.addEventListener('click', (e) => {
+      saveDriveLabel.textContent = 'Dream Trip Locked In \u2713';
+      spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 24);
+      showToast('Waterfall & long drive with Anuj (Bestu \uD83C\uDF80) saved for 2027!');
     });
   }
 
