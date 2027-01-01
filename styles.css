@@ -2292,11 +2292,35 @@ body::before {
   font-weight: 500;
 }
 
+/* Polish fixes from live mobile & desktop audit */
+.nowrap { white-space: nowrap; }
+
+.distance-facts { align-items: start; }
+
+@media (max-width: 440px) {
+  .mobile-dock {
+    padding: 5px 6px;
+    gap: 1px;
+    justify-content: space-between;
+  }
+  .mobile-dock .dock-btn {
+    flex: 1 1 auto;
+    font-size: 0.66rem;
+    padding: 8px 4px;
+    letter-spacing: 0;
+  }
+  .fact-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+  }
+}
+
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 84px;
-  transform: translate(-50%, 16px);
+  top: 76px;
+  bottom: auto;
+  transform: translate(-50%, -12px);
   z-index: 120;
   background: #223840;
   color: #fff6e6;
