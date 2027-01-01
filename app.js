@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const PAGES = ['welcome', 'distance', 'khushi', 'letter', 'surprises', 'finale'];
+  const PAGES = ['welcome', 'distance', 'khushi', 'letter', 'safe', 'always', 'surprises', 'finale'];
   const STORAGE_KEYS = {
     smiles: 'divya_2027_smiles',
     coupons: 'divya_2027_coupons',
@@ -481,8 +481,8 @@
     if (!waReplyBtn) return;
     const latestWish = savedWishes.length > 0 ? savedWishes[savedWishes.length - 1] : null;
     const msg = latestWish
-      ? `Heyy bestie! Just opened my Happy New Year 2027 surprise from Lucknow and it honestly made my day! Happy New Year to you too! My 2027 wish: "${latestWish}"`
-      : 'Heyy bestie! Just opened my Happy New Year 2027 surprise from Lucknow and I am smiling so much! Happy New Year 2027!';
+      ? `Heyy Bestu \uD83C\uDF80 Anuj! Just opened my Happy New Year 2027 surprise from Lucknow and my heart is so full. Happy New Year to you too! My 2027 wish: "${latestWish}"`
+      : 'Heyy Bestu \uD83C\uDF80 Anuj! Just opened my Happy New Year 2027 surprise from Lucknow and I am smiling so much! Happy New Year 2027!';
     waReplyBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
   }
 
@@ -532,8 +532,8 @@
   function openShareModal() {
     const url = getShareUrl();
     const defaultMsg = url
-      ? `Happy New Year 2027, my bestie Divya! I made a little multi-page surprise just for my khushi — from Lucknow to Gujarat, with a note, bestie passes, and lantern fireworks. Tap here and open the golden seal: ${url}`
-      : `Happy New Year 2027, my bestie Divya! I made a little multi-page surprise just for my khushi — from Lucknow to Gujarat!`;
+      ? `Radhe Radhe & Happy New Year 2027, my khushi Divu! From your Bestu \uD83C\uDF80 Anuj (Lucknow \u2192 Gujarat) \u2014 I added 7 chapters of calm, surprises, and care just to remind you that you are never alone. Tap here and open the golden seal: ${url}`
+      : `Radhe Radhe & Happy New Year 2027, my khushi Divu! From your Bestu \uD83C\uDF80 Anuj!`;
     if (shareTextarea) shareTextarea.value = defaultMsg;
     if (waSendLink) waSendLink.href = `https://wa.me/?text=${encodeURIComponent(defaultMsg)}`;
     if (shareUrlNote) shareUrlNote.textContent = url ? 'Single tap opens WhatsApp with your message and link ready to send.' : '';
@@ -912,6 +912,106 @@
     revealItems.forEach((el) => observer.observe(el));
   } else {
     revealItems.forEach((el) => el.classList.add('is-revealed'));
+  }
+
+  // Chapter IV: Calm Safe Space — Breathing Orb & Open-When Comfort Cards
+  const breatheStage = document.querySelector('.breathe-stage');
+  const breatheOrb = document.getElementById('breathe-orb');
+  const breathePhase = document.getElementById('breathe-phase');
+  const breatheSub = document.getElementById('breathe-sub');
+  let breatheRunning = false;
+  let breatheTimer = null;
+
+  function runBreatheCycle() {
+    if (!breatheRunning || !breatheStage || !breathePhase || !breatheSub) return;
+    breatheStage.className = 'breathe-stage is-inhale';
+    breathePhase.textContent = 'Inhale slowly';
+    breatheSub.textContent = 'Welcome peace';
+    breatheTimer = setTimeout(() => {
+      if (!breatheRunning) return;
+      breatheStage.className = 'breathe-stage is-hold';
+      breathePhase.textContent = 'Hold gently';
+      breatheSub.textContent = 'Kanha ji is with you';
+      breatheTimer = setTimeout(() => {
+        if (!breatheRunning) return;
+        breatheStage.className = 'breathe-stage is-exhale';
+        breathePhase.textContent = 'Exhale softly';
+        breatheSub.textContent = 'Bestu \uD83C\uDF80 is here';
+        breatheTimer = setTimeout(runBreatheCycle, 4000);
+      }, 4000);
+    }, 4000);
+  }
+
+  if (breatheOrb && breatheStage) {
+    breatheOrb.addEventListener('click', () => {
+      breatheRunning = !breatheRunning;
+      clearTimeout(breatheTimer);
+      if (breatheRunning) {
+        runBreatheCycle();
+      } else {
+        breatheStage.className = 'breathe-stage';
+        if (breathePhase) breathePhase.textContent = 'Tap to Breathe';
+        if (breatheSub) breatheSub.textContent = 'With your Bestu \uD83C\uDF80';
+      }
+    });
+  }
+
+  const OPEN_WHEN = [
+    {
+      tag: 'Open When 01',
+      title: 'You feel lonely',
+      body: 'Stop believing the quiet room means nobody cares. Text "Bestu \uD83C\uDF80" right now — Anuj is in Lucknow, reading your message with his whole heart.',
+    },
+    {
+      tag: 'Open When 02',
+      title: 'You overthink at night',
+      body: 'Not every quiet thought at 1 AM is true. Breathe slowly, think of Kanha ji\u2019s calm flute, and know you are genuinely valued and safe.',
+    },
+    {
+      tag: 'Open When 03',
+      title: 'You want to vent or cry',
+      body: 'You never have to wear a fake smile around me. Bring the tired version, the quiet version, the messy version — all of you is safe with your Bestu.',
+    },
+    {
+      tag: 'Open When 04',
+      title: 'You need an instant smile',
+      body: 'Picture this: golden fairy lights, smooth Dairy Milk Silk, two crunchy butterscotch ice cream scoops, and Anuj trying way too hard to make you laugh.',
+    },
+  ];
+  const openWhenGrid = document.getElementById('open-when-grid');
+  if (openWhenGrid) {
+    OPEN_WHEN.forEach((item) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'open-when-card';
+      btn.innerHTML = `<span class="ow-tag">${item.tag}</span><span class="ow-title">${item.title}</span><span class="ow-body is-hidden">${item.body}</span>`;
+      btn.addEventListener('click', (e) => {
+        const isOpen = btn.classList.toggle('is-open');
+        btn.querySelector('.ow-body').classList.toggle('is-hidden', !isOpen);
+        if (isOpen) spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 12);
+      });
+      openWhenGrid.appendChild(btn);
+    });
+  }
+
+  // Chapter V: Divu & Her Bestu Anuj — Ping Button
+  const BESTU_REASSURANCES = [
+    '\u201CI am right here with you, Divu \u2014 always.\u201D',
+    '\u201CYou are my heart\u2019s calm, my khushi. Never feel alone.\u201D',
+    '\u201CWhenever you say Bestu \uD83C\uDF80, Anuj shows up with his whole heart.\u201D',
+    '\u201CRadhe Radhe, Divu \u2014 Kanha ji holds your peace, and I hold your back.\u201D',
+    '\u201COne thousand kilometers apart, still the closest friendship I treasure.\u201D',
+  ];
+  let bestuPingIdx = 0;
+  const bestuPingBtn = document.getElementById('bestu-ping-btn');
+  const bestuPingText = document.getElementById('bestu-ping-text');
+  if (bestuPingBtn && bestuPingText) {
+    bestuPingBtn.addEventListener('click', (e) => {
+      bestuPingIdx = (bestuPingIdx + 1) % BESTU_REASSURANCES.length;
+      bestuPingText.textContent = BESTU_REASSURANCES[bestuPingIdx];
+      spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 18);
+      showToast('Your Bestu \uD83C\uDF80 Anuj is right here with you!');
+    });
   }
 
   const initialHash = (window.location.hash || '').replace('#', '');
